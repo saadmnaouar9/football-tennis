@@ -69,7 +69,7 @@ function Hero() {
 
       <div className="h-copy container-x relative z-20 flex min-h-[100svh] flex-col justify-center pt-28 pb-24">
         <div className="h-fade eyebrow mb-5 flex items-center gap-3"><span className="h-px w-10 bg-volt" />{t('Elite Youth {sport} · U9 – U19', { sport: t(SPORTS[sport].label) })}</div>
-        <h1 className="display text-[clamp(3.4rem,10vw,9.5rem)] max-w-5xl" aria-label={t('Build your future. Own the game.')}>
+        <h1 className={`display max-w-5xl ${lang === 'fr' ? 'text-[clamp(2.6rem,7.2vw,7rem)]' : lang === 'ar' ? 'text-[clamp(2.8rem,7.5vw,7.5rem)]' : 'text-[clamp(3.4rem,10vw,9.5rem)]'}`} aria-label={t('Build your future. Own the game.')}>
           <span aria-hidden="true">
             {word(t('BUILD YOUR'))}<br />{word(t('FUTURE.'))}<br />
             {word(t('OWN THE GAME.'), 'text-volt')}
