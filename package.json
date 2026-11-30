@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "i18n:check": "node --experimental-strip-types scripts/check-i18n.mjs && node --experimental-strip-types scripts/check-i18n-data.mjs"
   },
   "dependencies": {
     "framer-motion": "^14.13.0",

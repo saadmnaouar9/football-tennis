@@ -1,7 +1,10 @@
 export const cn = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ')
+let dateLocale = 'en-GB'
+/** Set by LangProvider so every date/time on the site follows the active language. */
+export const setDateLocale = (l: string) => { dateLocale = l }
 export const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) =>
-  new Date(iso).toLocaleDateString('en-GB', opts)
-export const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+  new Date(iso).toLocaleDateString(dateLocale, opts)
+export const fmtTime = (iso: string) => new Date(iso).toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })
 export const overall = (s: { pace: number; shooting: number; passing: number; dribbling: number; defending: number; physical: number }) =>
   Math.round((s.pace + s.shooting + s.passing + s.dribbling + s.defending + s.physical) / 6)
 

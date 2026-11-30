@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useState } from 'react'
 import { BrowserRouter, MemoryRouter, Route, Routes, useLocation, Link } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { AcademyProvider } from './store/AcademyContext'
+import { LangProvider, useT } from './i18n'
 import SmoothScroll from './components/SmoothScroll'
 import Loader from './components/Loader'
 import { PublicLayout } from './components/Layout'
@@ -21,13 +22,19 @@ import Contact from './pages/Contact'
 const Admin = lazy(() => import('./admin/Admin'))
 
 function NotFound() {
-  return <PageHero eyebrow="Error 404" title="Offside!" accent="Page not found." sub="That page isn't in the squad."><Link to="/" className="btn btn-volt">Back to home</Link></PageHero>
+  const t = useT()
+  return <PageHero eyebrow={t('Error 404')} title={t('Offside!')} accent={t('Page not found.')} sub={t("That page isn't in the squad.")}><Link to="/" className="btn btn-volt">{t('Back to home')}</Link></PageHero>
+}
+
+function Fallback() {
+  const t = useT()
+  return <div className="grid min-h-screen place-items-center display text-3xl text-volt">{t('Loading…')}</div>
 }
 
 function Shell() {
   const loc = useLocation()
   if (loc.pathname.startsWith('/admin'))
-    return <Suspense fallback={<div className="grid min-h-screen place-items-center display text-3xl text-volt">Loading…</div>}><Routes><Route path="/admin/*" element={<Admin />} /></Routes></Suspense>
+    return <Suspense fallback={<Fallback />}><Routes><Route path="/admin/*" element={<Admin />} /></Routes></Suspense>
   return (
     <PublicLayout>
       <Routes location={loc}>
@@ -48,13 +55,13 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const done = useCallback(() => setLoading(false), [])
   return (
-    <AcademyProvider>
+    <LangProvider><AcademyProvider>
       <Router>
         <SmoothScroll>
           <AnimatePresence>{loading && <Loader key="loader" onDone={done} />}</AnimatePresence>
           {!loading && <Shell />}
         </SmoothScroll>
       </Router>
-    </AcademyProvider>
+    </AcademyProvider></LangProvider>
   )
 }

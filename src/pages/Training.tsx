@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { PageHero, Reveal, SectionHeading, TiltCard } from '../components/ui'
 import { useAcademy } from '../store/AcademyContext'
 import type { Session } from '../types'
+import { useT } from '../i18n'
 
 const DAYS: Session['day'][] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
@@ -45,6 +46,7 @@ function FacilityArt({ kind, hue }: { kind: string; hue: number }) {
 }
 
 export default function Training() {
+  const t = useT()
   const { view, sport } = useAcademy()
   const facilities = sport === 'tennis' ? tennisFacilities : footballFacilities
   const [sp, setSp] = useSearchParams()
@@ -52,30 +54,30 @@ export default function Training() {
   const team = view.teams.find(x => x.id === requested)?.id ?? view.teams[0]?.id
   const [open, setOpen] = useState<Facility | null>(null)
   const sess = view.sessions.filter(s => s.teamId === team)
-  const t = view.teams.find(x => x.id === team)
+  const tm = view.teams.find(x => x.id === team)
 
   return (
     <>
-      <PageHero eyebrow="Training" title="Train like it" accent="matters." sub="Structured weekly programmes for every age group, supported by world-class facilities." />
+      <PageHero eyebrow={t('Training')} title={t('Train like it')} accent={t('matters.')} sub={t('Structured weekly programmes for every age group, supported by world-class facilities.')} />
       <div className="container-x pb-24">
-        <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Select squad">
+        <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label={t('Select squad')}>
           {view.teams.map(x => <button role="tab" aria-selected={x.id === team} key={x.id} onClick={() => setSp({ team: x.id })} className={`display text-xl rounded px-4 py-1.5 border transition-colors ${x.id === team ? 'bg-volt text-black border-volt' : 'border-white/20 text-white/75 hover:border-volt'}`}>{x.ageGroup}</button>)}
         </div>
-        <h3 className="display text-4xl mb-6">{t?.ageGroup} {t?.name} <span className="text-volt">weekly schedule</span></h3>
+        <h3 className="display text-4xl mb-6">{tm?.ageGroup} {tm?.name} <span className="text-volt">{t('weekly schedule')}</span></h3>
         <AnimatePresence mode="wait">
           <motion.div key={team} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }} className="grid gap-3 md:grid-cols-6">
             {DAYS.map(d => {
               const items = sess.filter(s => s.day === d)
               return (
                 <div key={d} className="rounded-xl border border-white/10 bg-char/60 p-3 min-h-[120px]">
-                  <div className="display text-2xl text-volt border-b border-white/10 pb-2 mb-2">{d}</div>
+                  <div className="display text-2xl text-volt border-b border-white/10 pb-2 mb-2">{t(d)}</div>
                   {items.length ? items.map(s => (
                     <div key={s.id} className="mb-2 rounded-lg bg-white/5 p-3 hover:bg-volt/10 transition-colors">
                       <div className="display text-xl">{s.start} – {s.end}</div>
-                      <div className="text-sm text-white/80">{s.focus}</div>
-                      <div className="text-xs text-white/45 mt-1">📍 {s.pitch}</div>
+                      <div className="text-sm text-white/80">{t(s.focus)}</div>
+                      <div className="text-xs text-white/45 mt-1">📍 {t(s.pitch)}</div>
                     </div>
-                  )) : <div className="text-sm text-white/30 pt-2">Rest day</div>}
+                  )) : <div className="text-sm text-white/30 pt-2">{t('Rest day')}</div>}
                 </div>
               )
             })}
@@ -83,24 +85,24 @@ export default function Training() {
         </AnimatePresence>
 
         <div className="mt-24">
-          <SectionHeading eyebrow="The method" title="Four pillars of" accent="development." />
+          <SectionHeading eyebrow={t('The method')} title={t('Four pillars of')} accent={t('development.')} />
           <div className="grid gap-5 md:grid-cols-4">
             {(sport === 'tennis' ? [['Technical', 'Clean strokes, serve mechanics and racquet feel built through repetition.'], ['Tactical', 'Pattern play, point construction and scouting from U11 up.'], ['Physical', 'Footwork, explosiveness, shoulder health and stamina for long matches.'], ['Mental', 'Routines, composure and resilience for every score line.']] : [['Technical', 'Thousands of quality touches. Ball mastery is non-negotiable.'], ['Tactical', 'Positional play and game-model education from U11 up.'], ['Physical', 'Age-appropriate speed, strength and injury prevention.'], ['Mental', 'Sport psychology, leadership and resilience workshops.']]).map(([a, b], i) => (
-              <Reveal key={a} delay={i * 0.08}><TiltCard className="h-full"><div className="h-full rounded-xl border border-white/10 bg-char p-6"><div className="display text-6xl text-volt/30">0{i + 1}</div><div className="display text-3xl">{a}</div><p className="text-white/60 mt-2">{b}</p></div></TiltCard></Reveal>
+              <Reveal key={a} delay={i * 0.08}><TiltCard className="h-full"><div className="h-full rounded-xl border border-white/10 bg-char p-6"><div className="display text-6xl text-volt/30">0{i + 1}</div><div className="display text-3xl">{t(a)}</div><p className="text-white/60 mt-2">{t(b)}</p></div></TiltCard></Reveal>
             ))}
           </div>
         </div>
 
         <div className="mt-24">
-          <SectionHeading eyebrow="Facilities" title="Our home." accent="Your edge." sub="Click any space to explore it." />
+          <SectionHeading eyebrow={t('Facilities')} title={t('Our home.')} accent={t('Your edge.')} sub={t('Click any space to explore it.')} />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {facilities.map((f, i) => (
               <Reveal key={f.id} delay={i * 0.06}>
                 <TiltCard max={7}>
-                  <button onClick={() => setOpen(f)} className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 text-left" aria-label={`Open ${f.name}`}>
+                  <button onClick={() => setOpen(f)} className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 text-start" aria-label={t('Open {name}', { name: t(f.name) })}>
                     <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110"><FacilityArt kind={f.kind} hue={f.hue} /></div>
                     <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-5"><div className="eyebrow !text-[.7rem]">{f.tag}</div><div className="display text-3xl">{f.name}</div></div>
+                    <div className="absolute inset-x-0 bottom-0 p-5"><div className="eyebrow !text-[.7rem]">{t(f.tag)}</div><div className="display text-3xl">{t(f.name)}</div></div>
                   </button>
                 </TiltCard>
               </Reveal>
@@ -111,12 +113,12 @@ export default function Training() {
 
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4 backdrop-blur" onClick={() => setOpen(null)} role="dialog" aria-modal="true" aria-label={open.name}>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4 backdrop-blur" onClick={() => setOpen(null)} role="dialog" aria-modal="true" aria-label={t(open.name)}>
             <motion.div initial={{ scale: 0.85, y: 40 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }} onClick={e => e.stopPropagation()} className="w-full max-w-3xl overflow-hidden rounded-2xl border border-volt/30 bg-coal">
               <div className="aspect-[16/9]"><FacilityArt kind={open.kind} hue={open.hue} /></div>
               <div className="flex items-start justify-between gap-4 p-6">
-                <div><div className="eyebrow">{open.tag}</div><div className="display text-4xl">{open.name}</div><p className="mt-2 text-white/65">{open.desc}</p></div>
-                <button className="btn btn-ghost btn-sm" onClick={() => setOpen(null)}>Close</button>
+                <div><div className="eyebrow">{t(open.tag)}</div><div className="display text-4xl">{t(open.name)}</div><p className="mt-2 text-white/65">{t(open.desc)}</p></div>
+                <button className="btn btn-ghost btn-sm" onClick={() => setOpen(null)}>{t('Close')}</button>
               </div>
             </motion.div>
           </motion.div>

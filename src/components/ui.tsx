@@ -3,6 +3,10 @@ import { motion, useInView, useMotionValue, useSpring, useTransform, useScroll }
 import gsap from 'gsap'
 import { cn } from '../lib/utils'
 import { Link } from 'react-router-dom'
+import { useI18n } from '../i18n'
+
+/** Highlights the last word of an (already translated) heading in the accent colour. */
+export function accentLast(s: string) { const i = s.lastIndexOf(' '); return <>{s.slice(0, i + 1)}<span className="text-volt">{s.slice(i + 1)}</span></> }
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
@@ -13,8 +17,9 @@ export function Logo({ className = '' }: { className?: string }) {
 }
 
 export function Reveal({ children, delay = 0, y = 40, className = '', x = 0 }: { children: ReactNode; delay?: number; y?: number; x?: number; className?: string }) {
+  const { dir } = useI18n()
   return (
-    <motion.div className={className} initial={{ opacity: 0, y, x }} whileInView={{ opacity: 1, y: 0, x: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}>
+    <motion.div className={className} initial={{ opacity: 0, y, x: dir === 'rtl' ? -x : x }} whileInView={{ opacity: 1, y: 0, x: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}>
       {children}
     </motion.div>
   )
@@ -23,6 +28,7 @@ export function Reveal({ children, delay = 0, y = 40, className = '', x = 0 }: {
 export function Counter({ to, suffix = '', prefix = '', duration = 2 }: { to: number; suffix?: string; prefix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: '-40px' })
+  const { locale } = useI18n()
   const [v, setV] = useState(0)
   useEffect(() => {
     if (!inView) return
@@ -30,7 +36,7 @@ export function Counter({ to, suffix = '', prefix = '', duration = 2 }: { to: nu
     const tw = gsap.to(o, { n: to, duration, ease: 'power3.out', onUpdate: () => setV(Math.round(o.n)) })
     return () => { tw.kill() }
   }, [inView, to, duration])
-  return <span ref={ref}>{prefix}{v.toLocaleString()}{suffix}</span>
+  return <span ref={ref}>{prefix}{v.toLocaleString(locale)}{suffix}</span>
 }
 
 /** 3D tilt-on-hover wrapper with a moving glare. */
@@ -66,6 +72,7 @@ export function SectionHeading({ eyebrow, title, accent, sub, center = false }: 
 }
 
 export function PageHero({ eyebrow, title, accent, sub, children }: { eyebrow: string; title: string; accent?: string; sub?: string; children?: ReactNode }) {
+  const { dir } = useI18n()
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [0, 160])
@@ -73,12 +80,12 @@ export function PageHero({ eyebrow, title, accent, sub, children }: { eyebrow: s
   return (
     <section ref={ref} className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-24 noise">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_0%,rgba(16,36,77,.9),transparent_60%),linear-gradient(#05070d,#0b0f17)]" />
-      <motion.div style={{ y }} className="absolute -right-10 top-10 display text-[22vw] leading-none outline-text opacity-40 select-none pointer-events-none whitespace-nowrap">{(accent || title).split(' ')[0]}</motion.div>
+      <motion.div style={{ y }} className="absolute -end-10 top-10 display text-[22vw] leading-none outline-text opacity-40 select-none pointer-events-none whitespace-nowrap">{(accent || title).split(' ')[0]}</motion.div>
       <div className="absolute left-1/2 top-0 h-[120%] w-[40%] -translate-x-1/2 bg-[conic-gradient(from_160deg_at_50%_0%,transparent_0deg,rgba(248,203,26,.12)_10deg,transparent_28deg)] beam pointer-events-none" />
       <motion.div style={{ opacity: o }} className="container-x relative">
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }} className="eyebrow mb-4 flex items-center gap-3"><span className="h-px w-10 bg-volt" />{eyebrow}</motion.div>
+        <motion.div initial={{ opacity: 0, x: dir === 'rtl' ? 30 : -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }} className="eyebrow mb-4 flex items-center gap-3"><span className="h-px w-10 bg-volt" />{eyebrow}</motion.div>
         <h1 className="display text-6xl sm:text-7xl md:text-9xl max-w-5xl">
-          {title.split(' ').map((w, i) => <span key={i} className="inline-block overflow-hidden align-bottom mr-[.25em]"><motion.span className="inline-block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}>{w}</motion.span></span>)}
+          {title.split(' ').map((w, i) => <span key={i} className="inline-block overflow-hidden align-bottom me-[.25em]"><motion.span className="inline-block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}>{w}</motion.span></span>)}
           {accent && <span className="inline-block overflow-hidden align-bottom"><motion.span className="inline-block text-volt" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}>{accent}</motion.span></span>}
         </h1>
         {sub && <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-6 max-w-2xl text-lg md:text-xl text-white/70">{sub}</motion.p>}
@@ -105,9 +112,9 @@ export function StatBar({ label, value, delay = 0 }: { label: string; value: num
     <div className="flex items-center gap-3">
       <span className="w-24 text-[.7rem] tracking-[.15em] uppercase text-white/55 font-semibold">{label}</span>
       <div className="relative h-2 flex-1 rounded-full bg-white/10 overflow-hidden">
-        <motion.div className="absolute inset-y-0 left-0 rounded-full" style={{ background: color, boxShadow: `0 0 12px ${color}` }} initial={{ width: 0 }} whileInView={{ width: `${value}%` }} viewport={{ once: true }} transition={{ duration: 1, delay, ease: 'easeOut' }} />
+        <motion.div className="absolute inset-y-0 start-0 rounded-full" style={{ background: color, boxShadow: `0 0 12px ${color}` }} initial={{ width: 0 }} whileInView={{ width: `${value}%` }} viewport={{ once: true }} transition={{ duration: 1, delay, ease: 'easeOut' }} />
       </div>
-      <span className="w-8 text-right display text-xl" style={{ color }}>{value}</span>
+      <span className="w-8 text-end display text-xl" style={{ color }}>{value}</span>
     </div>
   )
 }
@@ -119,5 +126,5 @@ export function Empty({ children }: { children: ReactNode }) {
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll()
   const w = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
-  return <motion.div style={{ scaleX: w }} className="fixed top-0 left-0 right-0 h-[3px] origin-left bg-volt z-[70] shadow-[0_0_14px_#f8cb1a]" />
+  return <motion.div style={{ scaleX: w }} className="fixed top-0 left-0 right-0 h-[3px] origin-left rtl:origin-right bg-volt z-[70] shadow-[0_0_14px_#f8cb1a]" />
 }

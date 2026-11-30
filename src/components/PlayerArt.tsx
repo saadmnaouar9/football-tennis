@@ -1,15 +1,17 @@
 import { useId } from 'react'
+import { useT } from '../i18n'
 
 export const SKINS = ['#f1c9a5', '#d9a577', '#b9794b', '#8a5532', '#5e3b23']
 export const HAIRS = ['#14110f', '#3b2416', '#c9a14a', '#1c1c24']
 
 /** Illustrated player bust in academy kit — used wherever a player/coach has no uploaded photo. */
 export function PlayerBust({ skin = 0, hair = 0, number, coach = false, tennis = false, className = '' }: { skin?: number; hair?: number; number?: number; coach?: boolean; tennis?: boolean; className?: string }) {
+  const t = useT()
   const id = useId().replace(/:/g, '')
   const s = SKINS[skin % 5], h = HAIRS[hair % 4]
   const shade = 'rgba(0,0,0,.18)'
   return (
-    <svg viewBox="0 0 300 360" className={className} role="img" aria-label="Player portrait">
+    <svg viewBox="0 0 300 360" className={className} role="img" aria-label={t('Player portrait')}>
       <defs>
         <linearGradient id={`k${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={tennis ? '#f4f7fb' : coach ? '#1a2238' : '#12306b'} /><stop offset="1" stopColor={tennis ? '#c5d0e0' : coach ? '#0a0f1c' : '#07132e'} /></linearGradient>
       </defs>
@@ -43,10 +45,11 @@ export function PlayerBust({ skin = 0, hair = 0, number, coach = false, tennis =
 
 /** Hero: full-body stylised player dribbling, rim-lit by stadium lights. */
 export function HeroPlayer({ className = '' }: { className?: string }) {
+  const t = useT()
   const skin = SKINS[1]
   const L = ({ d, w, c }: { d: string; w: string | number; c: string }) => <path d={d} stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
   return (
-    <svg viewBox="0 0 460 640" className={className} role="img" aria-label="Young academy player dribbling a football">
+    <svg viewBox="0 0 460 640" className={className} role="img" aria-label={t('Young academy player dribbling a football')}>
       <defs>
         <linearGradient id="hj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#173a85" /><stop offset="1" stopColor="#081633" /></linearGradient>
         <linearGradient id="hrim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#f8cb1a" stopOpacity=".0" /><stop offset=".5" stopColor="#f8cb1a" stopOpacity=".0" /><stop offset="1" stopColor="#f8cb1a" stopOpacity=".55" /></linearGradient>
