@@ -121,25 +121,25 @@ function Pathway() {
   const steps = view.teams
   const { sport } = useAcademy()
   const copy = sport === 'tennis' ? [
-    t('Mini-court rallies build coordination, racquet feel and a lifelong love for the game.'),
-    t('Orange and green ball progression develops technique, spin and early match play.'),
-    t('Serve, forehand and backhand foundations arrive alongside point construction and tactics.'),
-    t('Competitive junior tour events, fitness programmes and mental skills training.'),
+    t('Mini-court rallies build coordination, racquet feel and a love for the game.'),
+    t('Orange and green ball stages develop technique, spin and early match play.'),
+    t('Serve, forehand and backhand foundations, plus point construction and tactics.'),
+    t('Junior tour events, fitness programmes and mental skills training.'),
     t('High-performance coaching, video analysis and exposure to college and tour scouts.'),
-    t('The final bridge: pro-style training blocks, ranking strategy and scholarship guidance.'),
+    t('The final bridge: pro-style training, ranking strategy and scholarship guidance.'),
   ] : [
-    t('Fun, creative, ball-obsessed. We build first touch, coordination and a lifelong love for the game.'),
-    t('Small-sided games and 1v1 duels develop bravery, decision-making and technical confidence.'),
-    t('Positional understanding arrives. Players learn to read space, support teammates and press as a unit.'),
-    t('Athletic development meets tactical identity. Competitive league football under real pressure.'),
-    t('High-intensity pro-style training, video analysis and scouting exposure to top European clubs.'),
-    t('The final bridge: senior-squad sessions, contract guidance and a direct route to the pro game.'),
+    t('Fun and creative. First touch, coordination and a love for the game.'),
+    t('Small-sided games and 1v1 duels build bravery and confident decisions.'),
+    t('Players learn to read space, support teammates and press as a unit.'),
+    t('Athletic growth meets tactical identity in competitive league football.'),
+    t('Pro-style training, video analysis and exposure to top European clubs.'),
+    t('The final bridge: senior-squad sessions and a direct route to the pro game.'),
   ]
   useEffect(() => {
     const mm = gsap.matchMedia()
     mm.add('(min-width: 0px)', () => {
       const st = ScrollTrigger.create({
-        trigger: root.current, start: 'top top', end: `+=${steps.length * 380}`, pin: true, scrub: true,
+        trigger: root.current, start: 'top top', end: `+=${steps.length * 260}`, pin: true, scrub: true,
         onUpdate: s => { setStep(Math.min(steps.length - 1, Math.floor(s.progress * steps.length))); if (bar.current) bar.current.style.transform = `scaleX(${s.progress})` },
       })
       trig.current = st
@@ -158,15 +158,15 @@ function Pathway() {
   return (
     <section ref={root} className="relative h-screen overflow-hidden bg-gradient-to-b from-ink via-navy to-ink">
       <div className="absolute inset-0 opacity-30" style={{ background: `radial-gradient(circle at 80% 50%, hsla(${tm?.hue ?? 150},100%,50%,.4), transparent 55%)`, transition: 'background .6s' }} />
-      <div className="container-x relative flex h-full flex-col justify-center">
+      <div className="container-x relative flex h-full flex-col justify-center pt-20 pb-4 md:py-0">
         <div className="eyebrow mb-4 flex items-center gap-3"><span className="h-px w-10 bg-volt" />{t('The pathway')}</div>
         <div className="grid items-center gap-8 md:grid-cols-2">
           <div>
-            <h2 className="display text-5xl md:text-7xl">{t('From first touch to')} <span className="text-volt">{t('first team.')}</span></h2>
-            <p className="mt-6 text-lg text-white/70 max-w-md min-h-[84px]">{copy[step]}</p>
+            <h2 className="display text-5xl md:text-7xl max-md:[@media(max-height:780px)]:text-4xl">{t('From first touch to')} <span className="text-volt">{t('first team.')}</span></h2>
+            <p className="mt-4 md:mt-6 text-lg text-white/70 max-w-md min-h-[60px] md:min-h-[84px]">{copy[step]}</p>
             <Link to={`/teams#${tm?.id}`} className="btn btn-ghost mt-4 btn-sm">{t('Meet the {age} {name}', { age: tm?.ageGroup ?? '', name: tm?.name ?? '' })} {dir === 'rtl' ? '←' : '→'}</Link>
           </div>
-          <div className="relative h-[34vh] md:h-[50vh] grid place-items-center">
+          <div className="relative h-[24vh] md:h-[50vh] grid place-items-center">
             <motion.div key={step} initial={{ opacity: 0, scale: 0.7, rotateX: 50 }} animate={{ opacity: 1, scale: 1, rotateX: 0 }} transition={{ duration: 0.6 }} className="display text-[26vw] md:text-[17rem] leading-none text-transparent" style={{ WebkitTextStroke: '2px #f8cb1a', textShadow: '0 0 60px rgba(248,203,26,.4)' }}>{tm?.ageGroup}</motion.div>
           </div>
         </div>
