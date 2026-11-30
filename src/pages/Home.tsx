@@ -9,7 +9,7 @@ import { MatchCard, PlayerCard, TeamCard } from '../components/Cards'
 import { useAcademy } from '../store/AcademyContext'
 import { overall, fmtDate } from '../lib/utils'
 import { useI18n, useT } from '../i18n'
-import { scrollToEl } from '../components/SmoothScroll'
+import { lenis, scrollToEl } from '../components/SmoothScroll'
 import { SPORTS } from '../lib/sport'
 import type { Sport } from '../types'
 
@@ -117,6 +117,7 @@ function Pathway() {
   const root = useRef<HTMLElement>(null)
   const bar = useRef<HTMLDivElement>(null)
   const [step, setStep] = useState(0)
+  const trig = useRef<ScrollTrigger | null>(null)
   const steps = view.teams
   const { sport } = useAcademy()
   const copy = sport === 'tennis' ? [
@@ -141,10 +142,18 @@ function Pathway() {
         trigger: root.current, start: 'top top', end: `+=${steps.length * 380}`, pin: true, scrub: true,
         onUpdate: s => { setStep(Math.min(steps.length - 1, Math.floor(s.progress * steps.length))); if (bar.current) bar.current.style.transform = `scaleX(${s.progress})` },
       })
-      return () => st.kill()
+      trig.current = st
+      return () => { st.kill(); trig.current = null }
     })
     return () => mm.revert()
   }, [steps.length])
+  /** Jump the pinned scroll to the middle of step i (the step index is floor(progress * steps)). */
+  const goTo = (i: number) => {
+    const st = trig.current
+    if (!st) return
+    const y = st.start + ((i + 0.5) / steps.length) * (st.end - st.start)
+    if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y, behavior: 'smooth' })
+  }
   const tm = steps[step]
   return (
     <section ref={root} className="relative h-screen overflow-hidden bg-gradient-to-b from-ink via-navy to-ink">
@@ -164,7 +173,7 @@ function Pathway() {
         <div className="mt-6 md:mt-10">
           <div className="relative h-1 bg-white/10"><div ref={bar} className="absolute inset-0 origin-left rtl:origin-right bg-volt shadow-[0_0_14px_#f8cb1a]" style={{ transform: 'scaleX(0)' }} /></div>
           <div className="mt-4 flex justify-between">
-            {steps.map((s, i) => <span key={s.id} className={`display text-2xl md:text-4xl transition-colors ${i <= step ? 'text-volt' : 'text-white/25'}`}>{s.ageGroup}</span>)}
+            {steps.map((s, i) => <button key={s.id} type="button" onClick={() => goTo(i)} aria-current={i === step ? 'step' : undefined} aria-label={t('Go to {age}', { age: s.ageGroup })} className={`display text-2xl md:text-4xl transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-volt focus-visible:outline-offset-4 ${i <= step ? 'text-volt' : 'text-white/25 hover:text-white/70'}`}>{s.ageGroup}</button>)}
           </div>
         </div>
       </div>

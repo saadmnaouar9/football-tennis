@@ -1,4 +1,5 @@
 export default {
+  'Go to {age}': 'الانتقال إلى فئة {age}',
   'Hero': 'الواجهة الرئيسية',
   'Elite Youth {sport} · U9 – U19': 'تكوين النخبة في {sport} · U9 – U19',
   'Build your future. Own the game.': 'ابنِ مستقبلك. تحكّم في اللعبة.',
