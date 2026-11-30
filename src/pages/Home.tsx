@@ -191,9 +191,9 @@ export default function Home() {
           {(['football', 'tennis'] as Sport[]).map((s, i) => {
             const n = db.teams.filter(x => x.sport === s).length, pl = db.players.filter(p => p.sport === s).length
             return (
-              <Reveal key={s} delay={i * 0.1}>
-                <TiltCard max={6}>
-                  <Link to="/teams" onClick={() => setSport(s)} className={`group relative block min-h-[320px] overflow-hidden rounded-2xl border p-8 transition-colors ${sport === s ? 'border-volt/70' : 'border-white/10'}`} style={{ background: s === 'football' ? 'linear-gradient(135deg,#0f4686,#05070d 70%)' : 'linear-gradient(135deg,#4d3d04,#05070d 70%)' }}>
+              <Reveal key={s} delay={i * 0.1} className="h-full">
+                <TiltCard max={6} className="h-full">
+                  <Link to="/teams" onClick={() => setSport(s)} className={`group relative block h-full min-h-[320px] overflow-hidden rounded-2xl border p-8 transition-colors ${sport === s ? 'border-volt/70' : 'border-white/10'}`} style={{ background: s === 'football' ? 'linear-gradient(135deg,#0f4686,#05070d 70%)' : 'linear-gradient(135deg,#4d3d04,#05070d 70%)' }}>
                     <div className="absolute -end-6 -bottom-10 text-[15rem] leading-none opacity-20 transition-transform duration-700 group-hover:scale-110 group-hover:rotate-12" aria-hidden="true">{SPORTS[s].emoji}</div>
                     <div className="eyebrow">{t('{n} squads · {pl} players', { n, pl })}</div>
                     <h3 className="display mt-2 text-7xl md:text-8xl">{t(SPORTS[s].label)}</h3>
