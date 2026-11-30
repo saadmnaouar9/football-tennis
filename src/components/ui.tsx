@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom'
 export function Logo({ className = '' }: { className?: string }) {
   return (
     <Link to="/" className={cn('flex items-center group', className)} aria-label="Sporting Club Oubaha home">
-      <img src="/logo.png" alt="Sporting Club Oubaha" width={552} height={329} className="h-12 w-auto transition-transform group-hover:scale-105" />
+      <img src="/logo.png" alt="Sporting Club Oubaha" width={552} height={329} className="h-14 md:h-[4.5rem] w-auto transition-transform group-hover:scale-105" />
     </Link>
   )
 }

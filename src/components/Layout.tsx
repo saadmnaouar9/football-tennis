@@ -83,7 +83,7 @@ export function Footer() {
       <div className="display absolute -bottom-10 left-1/2 -translate-x-1/2 text-[20vw] outline-text opacity-20 whitespace-nowrap select-none pointer-events-none">NEXTGEN</div>
       <div className="container-x relative py-16 grid gap-12 md:grid-cols-4">
         <div className="md:col-span-2">
-          <Logo />
+          <Logo className="[&_img]:h-24 md:[&_img]:h-28" />
           <p className="mt-5 text-white/60 max-w-md">Elite football and tennis development for players aged 8 to 19. World-class coaching, modern facilities and a clear pathway to the professional game.</p>
           <Link to="/register" className="btn btn-volt mt-6">Register your player</Link>
         </div>
