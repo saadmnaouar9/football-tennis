@@ -6,12 +6,8 @@ import { Link } from 'react-router-dom'
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
-    <Link to="/" className={cn('flex items-center gap-3 group', className)} aria-label="NEXTGEN Football and Tennis Academy home">
-      <svg viewBox="0 0 48 48" className="h-10 w-10 transition-transform group-hover:rotate-[-8deg]">
-        <path d="M24 2 L44 10 V26 C44 36 36 43 24 47 C12 43 4 36 4 26 V10Z" fill="#0b0f17" stroke="#f8cb1a" strokeWidth="2.5" />
-        <path d="M14 33 V15 L34 33 V15" fill="none" stroke="#f8cb1a" strokeWidth="4.5" strokeLinejoin="round" />
-      </svg>
-      <span className="display text-2xl leading-none tracking-wide">NEXT<span className="text-volt">GEN</span><span className="block whitespace-nowrap text-[.58rem] tracking-[.3em] text-white/60 font-bold mt-1">FOOTBALL &amp; TENNIS</span></span>
+    <Link to="/" className={cn('flex items-center group', className)} aria-label="Sporting Club Oubaha home">
+      <img src="/logo.png" alt="Sporting Club Oubaha" width={552} height={329} className="h-12 w-auto transition-transform group-hover:scale-105" />
     </Link>
   )
 }
