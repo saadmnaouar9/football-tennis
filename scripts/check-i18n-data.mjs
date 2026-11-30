@@ -35,7 +35,7 @@ async function dict(lang) {
   return out
 }
 let bad = 0
-for (const lang of ['fr', 'ar']) {
+for (const lang of ['fr']) {
   const d = await dict(lang)
   const missing = [...need].filter(([k]) => !(k in d))
   console.log(`${lang}: ${need.size} data strings, ${missing.length} missing`)

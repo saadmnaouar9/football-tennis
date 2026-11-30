@@ -43,11 +43,3 @@ body { font-family: var(--font-sans); color: #fff; background: var(--color-ink);
 .beam { animation: beam 5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .marquee,.beam { animation: none; } }
 
-/* ---- Arabic / RTL ---- */
-html[lang="ar"] { --font-display: "Cairo", "Barlow Condensed", sans-serif; --font-sans: "Cairo", "Inter", system-ui, sans-serif; }
-/* Arabic letters join: any letter-spacing or forced caps breaks the script. */
-html[lang="ar"] * { letter-spacing: 0 !important; }
-html[lang="ar"] .display { line-height: 1.15; text-transform: none; }
-html[lang="ar"] .eyebrow, html[lang="ar"] .btn, html[lang="ar"] .label { text-transform: none; }
-.marquee { direction: ltr; }
-html[dir="rtl"] .btn { clip-path: polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); }

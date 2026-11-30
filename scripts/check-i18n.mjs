@@ -27,7 +27,7 @@ async function load(lang) {
   return out
 }
 let bad = 0
-for (const lang of ['fr', 'ar']) {
+for (const lang of ['fr']) {
   const d = await load(lang)
   const missing = [...keys].filter(([k]) => !(k in d))
   console.log(`${lang}: ${keys.size} keys used, ${Object.keys(d).length} entries, ${missing.length} missing`)

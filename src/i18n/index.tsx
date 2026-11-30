@@ -1,25 +1,22 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { setDateLocale } from '../lib/utils'
 
-export type Lang = 'en' | 'fr' | 'ar'
+export type Lang = 'en' | 'fr'
 export const LANGS: { id: Lang; short: string; name: string; dir: 'ltr' | 'rtl'; locale: string }[] = [
   { id: 'en', short: 'EN', name: 'English', dir: 'ltr', locale: 'en-GB' },
   { id: 'fr', short: 'FR', name: 'Français', dir: 'ltr', locale: 'fr-FR' },
-  // Latin digits (nu-latn) are the norm in Morocco and keep scores/dates readable.
-  { id: 'ar', short: 'ع', name: 'العربية', dir: 'rtl', locale: 'ar-u-nu-latn' },
 ]
 type Dict = Record<string, string>
 type Vars = Record<string, string | number>
 const KEY = 'nextgen-lang'
 
 /**
- * Dictionaries are plain `English text -> translation` maps, one file per area in ./fr and ./ar
+ * Dictionaries are plain `English text -> translation` maps, one file per area in ./fr
  * (each default-exports a Dict). They are loaded on demand so English users never download them.
  * Missing keys fall back to the English text, so a gap can never break the page.
  */
 const loaders: Record<Exclude<Lang, 'en'>, () => Promise<Dict>> = {
   fr: () => merge(import.meta.glob<{ default: Dict }>('./fr/*.ts')),
-  ar: () => merge(import.meta.glob<{ default: Dict }>('./ar/*.ts')),
 }
 async function merge(files: Record<string, () => Promise<{ default: Dict }>>): Promise<Dict> {
   const parts = await Promise.all(Object.values(files).map(f => f()))
@@ -31,7 +28,7 @@ const fill = (s: string, vars?: Vars) => (vars ? s.replace(/\{(\w+)\}/g, (_, k) 
 interface I18n { lang: Lang; setLang: (l: Lang) => void; t: (text: string, vars?: Vars) => string; dir: 'ltr' | 'rtl'; locale: string }
 const Ctx = createContext<I18n | null>(null)
 
-const initial = (): Lang => { try { const s = localStorage.getItem(KEY); return s === 'fr' || s === 'ar' ? s : 'en' } catch { return 'en' } }
+const initial = (): Lang => { try { const s = localStorage.getItem(KEY); return s === 'fr' ? s : 'en' } catch { return 'en' } }
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initial)

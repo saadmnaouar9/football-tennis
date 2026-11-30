@@ -9,14 +9,14 @@ import { SPORTS } from '../lib/sport'
 import { useI18n } from '../i18n'
 
 function Radar({ s, hue }: { s: Record<string, number>; hue: number }) {
-  const { t, lang } = useI18n()
+  const { t } = useI18n()
   const keys = Object.keys(s), n = keys.length, R = 100, C = 130
   const pt = (i: number, v: number) => { const a = (Math.PI * 2 * i) / n - Math.PI / 2; return [C + Math.cos(a) * R * v, C + Math.sin(a) * R * v] }
   const poly = keys.map((k, i) => pt(i, s[k] / 100).join(',')).join(' ')
   return (
     <svg viewBox="0 0 260 260" className="mx-auto w-full max-w-xs" role="img" aria-label={t('Skills radar chart')}>
       {[0.25, 0.5, 0.75, 1].map(r => <polygon key={r} points={keys.map((_, i) => pt(i, r).join(',')).join(' ')} fill="none" stroke="rgba(255,255,255,.12)" />)}
-      {keys.map((k, i) => { const [x, y] = pt(i, 1.2); const [x2, y2] = pt(i, 1); return <g key={k}><line x1={C} y1={C} x2={x2} y2={y2} stroke="rgba(255,255,255,.1)" /><text x={x} y={y} fontSize="9" fill="#8b97ad" textAnchor="middle" dominantBaseline="middle" className="uppercase" letterSpacing="1">{lang === 'ar' ? t(k) : t(k).slice(0, 3)}</text></g> })}
+      {keys.map((k, i) => { const [x, y] = pt(i, 1.2); const [x2, y2] = pt(i, 1); return <g key={k}><line x1={C} y1={C} x2={x2} y2={y2} stroke="rgba(255,255,255,.1)" /><text x={x} y={y} fontSize="9" fill="#8b97ad" textAnchor="middle" dominantBaseline="middle" className="uppercase" letterSpacing="1">{t(k).slice(0, 3)}</text></g> })}
       <motion.polygon points={poly} fill={`hsla(${hue},100%,55%,.28)`} stroke="#f8cb1a" strokeWidth="2" initial={{ opacity: 0, scale: 0.2 }} animate={{ opacity: 1, scale: 1 }} style={{ transformOrigin: '130px 130px' }} transition={{ duration: 0.9, delay: 0.5 }} />
     </svg>
   )

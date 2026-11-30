@@ -34,7 +34,7 @@ function Hero() {
   // Arabic letters must stay joined, so they animate per word instead of per character.
   const word = (w: string, cls = '') => w.split(' ').map((x, k) => (
     <span key={k}>{k > 0 && ' '}<span className={`inline-block overflow-hidden align-bottom pb-[.06em] ${cls}`} style={{ perspective: 600 }}>
-      {(lang === 'ar' ? [x] : x.split('')).map((c, i) => <span key={i} className="h-char inline-block origin-bottom">{c}</span>)}
+      {x.split('').map((c, i) => <span key={i} className="h-char inline-block origin-bottom">{c}</span>)}
     </span></span>
   ))
 
